@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fernando Mucomole | Website Pessoal</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #263445;
+    line-height: 1.6;
+}
+
+header {
+    background: #102c4a;
+    color: white;
+    padding: 45px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 34px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #cbd9e8;
+}
+
+nav {
+    background: #173d60;
+    padding: 14px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #80c4ff;
+}
+
+.container {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px #0000000d;
+}
+
+h2 {
+    color: #173d60;
+    margin-bottom: 15px;
+}
+
+ul {
+    padding-left: 22px;
+}
+
+li {
+    margin-bottom: 7px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #d1d9e2;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+textarea {
+    height: 110px;
+    resize: vertical;
+}
+
+button {
+    background: #173d60;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #28618f;
+}
+
+#status {
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+footer {
+    background: #102c4a;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 35px;
+}
+
+@media(max-width: 600px) {
+    header h1 {
+        font-size: 27px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Fernando Mucomole</h1>
+    <p>Investigador | Cientista | Docente</p>
+    <p>Ciência, Energia e Inovação Tecnológica</p>
+</header>
+
+<nav>
+    <a href="#inicio">Início</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#investigacao">Investigação</a>
+    <a href="#contacto">Contacto</a>
+</nav>
+
+<div class="container">
+
+<section id="inicio">
+    <h2>Bem-vindo</h2>
+    <p>
+        Bem-vindo ao espaço pessoal de Fernando Mucomole.
+        Este website apresenta actividades académicas,
+        investigação científica e projectos de inovação.
+    </p>
+</section>
+
+<section id="sobre">
+    <h2>Sobre mim</h2>
+    <p>
+        Fernando Mucomole é investigador e académico,
+        com interesse em modelação matemática, energias
+        renováveis, inteligência artificial e análise
+        de fenómenos ambientais e climáticos.
+    </p>
+</section>
+
+<section id="investigacao">
+    <h2>Áreas de Investigação</h2>
+    <ul>
+        <li>Energia Solar e Fotovoltaica</li>
+        <li>Energia Eólica</li>
+        <li>Inteligência Artificial</li>
+        <li>Modelação Matemática e Estatística</li>
+        <li>Alterações Climáticas e ENSO</li>
+        <li>Ciência de Dados e Inovação Tecnológica</li>
+    </ul>
+</section>
+
+<section id="contacto">
+    <h2>Entre em contacto</h2>
+
+    <form id="contactForm">
+        <input
+            type="text"
+            id="nome"
+            placeholder="O seu nome"
+            required>
+
+        <input
+            type="email"
+            id="email"
+            placeholder="O seu email"
+            required>
+
+        <textarea
+            id="mensagem"
+            placeholder="Escreva a sua mensagem..."
+            required></textarea>
+
+        <button type="submit" id="sendBtn">
+            Enviar mensagem
+        </button>
+    </form>
+
+    <p id="status"></p>
+</section>
+
+</div>
+
+<footer>
+    <p>© 2026 Fernando Mucomole</p>
+    <p>Todos os direitos reservados.</p>
+</footer>
+
+<!-- FIREBASE -->
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+    getFirestore,
+    collection,
+    addDoc,
+    serverTimestamp
+}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+// CONFIGURAÇÃO FIREBASE
+const firebaseConfig = {
+    apiKey: "COLOQUE_AQUI",
+    authDomain: "COLOQUE_AQUI",
+    projectId: "COLOQUE_AQUI",
+    storageBucket: "COLOQUE_AQUI",
+    messagingSenderId: "COLOQUE_AQUI",
+    appId: "COLOQUE_AQUI"
+};
+
+// LIGAR AO FIREBASE
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// FORMULÁRIO DE CONTACTO
+const form = document.getElementById("contactForm");
+const status = document.getElementById("status");
+const sendBtn = document.getElementById("sendBtn");
+
+form.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    const nome = document.getElementById("nome").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const mensagem = document.getElementById("mensagem").value.trim();
+
+    if (!nome || !email || !mensagem) {
+        status.textContent = "Preencha todos os campos.";
+        return;
+    }
+
+    sendBtn.disabled = true;
+    status.textContent = "A enviar mensagem...";
+
+    try {
+
+        await addDoc(collection(db, "mensagens"), {
+            nome: nome,
+            email: email,
+            mensagem: mensagem,
+            data: serverTimestamp()
+        });
+
+        status.textContent = "Mensagem enviada com sucesso!";
+        form.reset();
+
+    } catch (error) {
+
+        console.error("Erro Firebase:", error);
+        status.textContent = "Erro ao enviar. Verifique a ligação ao Firebase.";
+
+    } finally {
+        sendBtn.disabled = false;
+    }
+
+});
+
+</script>
+
+</body>
+</html>
